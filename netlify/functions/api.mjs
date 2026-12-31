@@ -67,7 +67,9 @@ async function login(req, ip) {
   const n = t && t.since > Date.now() - WINDOW ? t : { since: Date.now(), count: 0 };
   if (n.count >= MAX_TRIES) return fail(429, 'För många försök. Vänta en kvart och prova igen.');
   const auth = await currentAuth();
-  if (!auth) return fail(503, 'Lösenordet är inte inställt än. Lägg till FLYGGE_LOGIN (minst 10 tecken) i Netlify.');
+  if (!auth) return fail(503, process.env.FLYGGE_LOGIN
+    ? 'Lösenordet i Netlify är för kort. FLYGGE_LOGIN behöver minst 10 tecken.'
+    : 'Lösenordet saknas. Lägg till FLYGGE_LOGIN i Netlify och publicera sidan igen.');
   const { password } = await req.json().catch(() => ({}));
   if (typeof password !== 'string' || password.length > 200 || !same(await hash(password, auth.salt), auth.hash)) {
     await tries.setJSON(key, { ...n, count: n.count + 1 });
