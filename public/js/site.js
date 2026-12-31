@@ -5,7 +5,7 @@ import { house, paint, landscape, tools, PAINTS } from './art.js';
 export const $ = (s, r = document) => r.querySelector(s);
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const paras = t => t.split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
-const NAV = { tjanster: 'Tjänster', galleri: 'Galleri', om: 'Om oss', kontakt: 'Kontakt' };
+const NAV = { tjanster: 'Tjänster', galleri: 'Galleri', om: 'Om mig', kontakt: 'Kontakt' };
 const CHIPS = ['#f3c65a', '#86b5cc', '#a63c2f', '#93ae8b', '#e7a98c', '#5d7f93'];
 const tel = p => 'tel:' + p.replace(/[^\d+]/g, '');
 
@@ -30,8 +30,7 @@ const parts = {
     const k = c.kontakt, row = (a, b) => b ? `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>` : '';
     return `<section id="kontakt" class="contact"><div class="wrap"><div><h2>${esc(k.title)}</h2><p>${esc(k.text)}</p></div><div>
       ${k.phone ? `<a class="big" href="${esc(tel(k.phone))}">${esc(k.phone)}</a>` : ''}${k.email ? `<a class="mail" href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}
-      ${DEMO && k.phone === '070-555 00 00' ? '<p class="note">Telefon och mejl är exempel.</p>' : ''}
-      <dl>${row('Vi jobbar i', k.area)}${row('Öppettider', k.hours)}</dl></div></div></section>`;
+      <dl>${row('Kontakt', k.person)}${row('Jag jobbar i', k.area)}${row('Öppettider', k.hours)}</dl>${k.info ? `<p class="info">${esc(k.info)}</p>` : ''}</div></div></section>`;
   },
 };
 
@@ -45,13 +44,13 @@ export function render(c) {
   const blocks = c.sections.filter(s => s.on).map(s => [s.id, parts[s.id](c)]).filter(b => b[1]);
   const has = id => blocks.some(b => b[0] === id), k = c.kontakt;
   const cta = k.phone && has('kontakt') ? `<a class="btn" href="${esc(tel(k.phone))}">Ring ${esc(k.phone)}</a>`
-    : has('kontakt') ? '<a class="btn" href="#kontakt">Kontakta oss</a>' : '';
+    : has('kontakt') ? '<a class="btn" href="#kontakt">Kontakta mig</a>' : '';
   $('#site').innerHTML = `
-  <header class="top"><a class="logo" href="#start"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 4h25v11H3z" fill="#f3c65a"/><path d="M28 9h4v10H17v4" fill="none" stroke="var(--brand)" stroke-width="2.6"/><path d="M14.5 22h5v10h-5z" fill="var(--brand)"/></svg>${esc(c.name)}</a>
+  <header class="top"><a class="logo" href="#start"><img src="logo.png" alt="" width="56" height="56">${esc(c.name)}</a>
     <nav aria-label="Huvudmeny">${blocks.map(([id]) => `<a href="#${id}">${NAV[id]}</a>`).join('')}</nav></header>
   <main><section id="start" class="hero${c.hero.image ? ' has-photo' : ''}">
     ${c.hero.image ? '' : landscape}
-    <div class="hero-in"><div class="say"><h1>${esc(c.hero.title)}</h1><p>${esc(c.hero.text)}</p><div class="acts">${cta}${has('galleri') ? '<a class="btn plain" href="#galleri">Se våra jobb</a>' : ''}</div></div>
+    <div class="hero-in"><div class="say"><h1>${esc(c.hero.title)}</h1><p>${esc(c.hero.text)}</p><div class="acts">${cta}${has('galleri') ? '<a class="btn plain" href="#galleri">Se mina jobb</a>' : ''}</div></div>
     ${c.hero.image ? `<img class="hero-pic" src="${esc(store.url(c.hero.image))}" alt="">` : `<div class="play">${house(PAINTS[0][1])}
       <fieldset><legend>Prova en ny färg på huset</legend>${PAINTS.map(([name, hex], i) => `<label><input type="radio" name="kulor" value="${hex}"${i ? '' : ' checked'}><span style="background:${hex}"></span>${name}</label>`).join('')}</fieldset></div>`}
     </div></section>${blocks.map(b => b[1]).join('')}</main>

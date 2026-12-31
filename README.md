@@ -16,7 +16,7 @@ Engångsinställningar i Netlify:
 ## Första gången
 
 1. Gå till `din-adress/admin` och logga in.
-2. Fyll i telefon och mejl under **Kontakt**. Tomma fält visas inte på hemsidan.
+2. Kontrollera uppgifterna under **Kontakt**. Tomma fält visas inte på hemsidan.
 3. Ladda upp bilder under **Bilder**. Galleriet syns först när det finns minst en bild.
 4. Byt lösenord under **Konto**.
 

@@ -1,7 +1,8 @@
 // Innehållets form. Används både av hemsidan och av servern, så att
 // bara kända fält med rimlig längd någonsin sparas.
-export const SECTIONS = { tjanster: 'Tjänster', galleri: 'Galleri', om: 'Om oss', kontakt: 'Kontakt' };
+export const SECTIONS = { tjanster: 'Tjänster', galleri: 'Galleri', om: 'Om mig', kontakt: 'Kontakt' };
 export const THEMES = {
+  firma: { name: 'Firmablå', brand: '#233e96', deep: '#182c6d', sky: '#d6e8f6' },
   bla: { name: 'Älvblå', brand: '#17506e', deep: '#103c54', sky: '#d3eaf4' },
   gron: { name: 'Skogsgrön', brand: '#2c5e46', deep: '#1f4634', sky: '#d9ecdd' },
   rod: { name: 'Faluröd', brand: '#8e2f27', deep: '#6c211b', sky: '#d3eaf4' },
@@ -11,10 +12,10 @@ export const ID = /^[a-z0-9]{6,12}-[a-f0-9]{16}$/;
 
 export const DEFAULTS = {
   name: 'Flygge Måleri',
-  theme: 'bla',
+  theme: 'firma',
   hero: {
-    title: 'Din målare i Liden',
-    text: 'Flygge Måleri målar och tapetserar, inne och ute. Hör av dig och berätta vad du vill få gjort.',
+    title: 'Går du i renoveringstankar?',
+    text: 'Hör av dig till Flygge Måleri i Liden. Jag hjälper dig med målning, tapetsering, färgsättning och golv.',
     image: '',
   },
   sections: [
@@ -22,24 +23,25 @@ export const DEFAULTS = {
     { id: 'om', on: true }, { id: 'kontakt', on: true },
   ],
   tjanster: {
-    title: 'Det här hjälper vi till med',
+    title: 'Vad jag gör',
     items: [
-      { title: 'Måla inomhus', text: 'Väggar, tak, golv och lister. Ett rum eller hela huset.' },
-      { title: 'Måla utomhus', text: 'Fasader, knutar och vindskivor, från skrapning till sista strykningen.' },
-      { title: 'Tapetsering', text: 'Vi tar bort det gamla, spacklar underlaget och sätter upp nytt.' },
-      { title: 'Fönster och snickerier', text: 'Fönster, dörrar, skåp och räcken som behöver ny färg.' },
+      { title: 'Tapetsering', text: 'Nya tapeter i ett rum eller i hela hemmet.' },
+      { title: 'Målning', text: 'Ny färg där det behövs, i små och stora projekt.' },
+      { title: 'Färgsättning', text: 'Hjälp att välja kulörer som passar ihop och känns rätt hemma hos dig.' },
+      { title: 'Golvläggning', text: 'Nytt golv i trä eller laminat.' },
     ],
   },
-  galleri: { title: 'Jobb vi har gjort', items: [] },
+  galleri: { title: 'Jobb jag har gjort', items: [] },
   om: {
     title: 'Om Flygge Måleri',
-    text: 'Flygge Måleri är ett lokalt måleriföretag i Liden i Västernorrland.\n\nHos oss pratar du direkt med den som håller i penseln. Vi går igenom jobbet tillsammans, väljer kulör och kommer överens om hur det ska bli innan vi börjar.',
+    text: 'Jag heter Stefan Hallin och driver Flygge Måleri i Liden i Västernorrland.\n\nJag har flera års erfarenhet från måleri, färghandel och måleriutbildning. Därför kan du få hjälp både med att välja rätt färg och med att få jobbet gjort.',
     image: '',
   },
   kontakt: {
-    title: 'Berätta vad du vill få målat',
-    text: 'Ring eller mejla. Skicka gärna med några bilder, så får vi en bra uppfattning om jobbet direkt.',
-    phone: '', email: '', area: 'Liden med omnejd', hours: '', orgnr: '',
+    title: 'Berätta vad du vill få gjort',
+    text: 'Ring eller mejla. Skicka gärna med några bilder, så får jag en bra uppfattning om jobbet direkt.',
+    person: 'Stefan Hallin', phone: '070-172 64 77', email: 'flyggemaleri@gmail.com',
+    area: 'Liden med omnejd', hours: '', info: 'Använd gärna ROT-avdraget. Innehar F-skatt.', orgnr: '',
   },
 };
 
@@ -73,8 +75,8 @@ export function normalize(c) {
     om: { title: str(o.title, 90, d.om.title), text: str(o.text, 4000, d.om.text), image: img(o.image) },
     kontakt: {
       title: str(k.title, 90, d.kontakt.title), text: str(k.text, 600, d.kontakt.text),
-      phone: str(k.phone, 30), email: str(k.email, 120), area: str(k.area, 120, d.kontakt.area),
-      hours: str(k.hours, 120), orgnr: str(k.orgnr, 40),
+      person: str(k.person, 80, d.kontakt.person), phone: str(k.phone, 30, d.kontakt.phone), email: str(k.email, 120, d.kontakt.email), area: str(k.area, 120, d.kontakt.area),
+      hours: str(k.hours, 120), info: str(k.info, 200, d.kontakt.info), orgnr: str(k.orgnr, 40),
     },
   };
 }

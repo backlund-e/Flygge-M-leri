@@ -79,13 +79,13 @@ export const landscape = `<svg class="land" viewBox="0 0 1200 420" preserveAspec
   <path d="M0 384C300 352 700 378 1200 362V420H0z" fill="#7bab66"/>
 </svg>`;
 
-export const tools = `<svg class="tools" viewBox="0 0 420 380" role="img" aria-label="En färgburk och två penslar">
+export const tools = `<svg class="tools" viewBox="0 0 420 380" role="img" aria-label="En färgburk med Flygge Måleris logotyp och en pensel">
   <rect width="420" height="380" fill="var(--sky)"/><path d="M0 292H420V380H0z" fill="#e9d9bb"/>
   <ellipse cx="180" cy="322" rx="128" ry="13" fill="#14303c" opacity=".12"/>
   <path d="M78 142H262V310q-92 24-184 0z" fill="#e9eef0"/><path d="M206 142h56V310q-26 7-56 10z" fill="#c8d2d6"/>
-  <path d="M78 188H262v72q-92 20-184 0z" fill="#f3c65a"/><path d="M206 188h56v72q-26 6-56 9z" fill="#dcab3a"/>
+  <path d="M78 176H262v112q-92 22-184 0z" fill="#fff"/><path d="M226 176h36v112q-18 5-36 7z" fill="#e4eaed"/><image href="logo.png" x="116" y="184" width="104" height="104"/>
   <ellipse cx="170" cy="142" rx="92" ry="24" fill="#fff"/><ellipse cx="170" cy="143" rx="80" ry="18" fill="#f3c65a"/>
-  <path d="M112 158q4 52 12 52t10-46z" fill="#f3c65a"/>
+  <path d="M94 154q3 40 9 40t8-34z" fill="#f3c65a"/>
   <path d="M80 140C84 24 256 24 260 140" fill="none" stroke="#8b989e" stroke-width="5"/>
   <g transform="translate(322 42) rotate(9)"><path d="M-9 0q9-12 18 0l5 112h-28z" fill="#c0813f"/><path d="M-27 110h54v34h-54z" fill="#a9b5ba"/><path d="M-27 144h54l-5 70q-22 14-44 0z" fill="#6d4a30"/><path d="M-23 192h46l-1 22q-22 14-44 0z" fill="#86b5cc"/></g>
 </svg>`;
