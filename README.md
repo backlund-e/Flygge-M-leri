@@ -28,6 +28,7 @@ Byt värdet på `FLYGGE_LOGIN` i Netlify och kör en ny deploy. Då gäller det 
 
 ## Bra att veta
 
+- Repot är publikt, eftersom Netlifys gratisplan bara tillåter en bidragsgivare i privata repon. Lägg aldrig lösenord eller andra hemligheter i koden.
 - Ändringar i admin kräver ingen ny deploy.
 - Ändringar som du själv gör i koden publiceras när du pushar. De rör inte bilder och texter som redan är sparade.
 - Borttagna bilder raderas helt vid en inloggning när de är äldre än ett dygn. Fram till dess går det att ångra.
