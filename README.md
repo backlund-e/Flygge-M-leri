@@ -8,7 +8,7 @@ Netlify-projektet `flygge-maleri` hämtar koden från `main`. Varje push dit pub
 
 Engångsinställningar i Netlify:
 
-1. Lägg till miljövariabeln `ADMIN_PASSWORD` med ett lösenord på minst 10 tecken. Det är startlösenordet.
+1. Lägg till miljövariabeln `FLYGGE_LOGIN` med ett lösenord på minst 10 tecken. Det är startlösenordet.
 2. Koppla repot under **Project configuration** → **Developer settings** → **Continuous deployment** och välj grenen `main`. Övriga inställningar läses från `netlify.toml`.
 3. Ändras lösenordet i Netlify krävs en ny deploy.
 4. Öppna sidan i ett privat fönster för att se att alla kommer åt den. Nya projekt kan vara privata från början.
@@ -24,7 +24,7 @@ På mobilen: öppna `/admin` och välj "Lägg till på hemskärmen", så blir de
 
 ## Glömt lösenord
 
-Byt värdet på `ADMIN_PASSWORD` i Netlify och kör en ny deploy. Då gäller det nya lösenordet och alla gamla inloggningar slutar fungera.
+Byt värdet på `FLYGGE_LOGIN` i Netlify och kör en ny deploy. Då gäller det nya lösenordet och alla gamla inloggningar slutar fungera.
 
 ## Bra att veta
 

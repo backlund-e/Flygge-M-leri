@@ -27,10 +27,10 @@ async function newAuth(password, envTag, envSalt) {
   return auth;
 }
 
-// ADMIN_PASSWORD är startlösenordet. Byts det i Netlify gäller det nya,
+// FLYGGE_LOGIN är startlösenordet. Byts det i Netlify gäller det nya,
 // även om ett annat lösenord har valts på adminsidan (glömt lösenord).
 async function currentAuth() {
-  const env = process.env.ADMIN_PASSWORD;
+  const env = process.env.FLYGGE_LOGIN;
   if (!env || env.length < 10) return null;
   const auth = await store('konto').get('auth', { type: 'json' });
   if (auth && same(await hash(env, auth.envSalt), auth.envTag)) return auth;
@@ -67,7 +67,7 @@ async function login(req, ip) {
   const n = t && t.since > Date.now() - WINDOW ? t : { since: Date.now(), count: 0 };
   if (n.count >= MAX_TRIES) return fail(429, 'För många försök. Vänta en kvart och prova igen.');
   const auth = await currentAuth();
-  if (!auth) return fail(503, 'Lösenordet är inte inställt än. Lägg till ADMIN_PASSWORD (minst 10 tecken) i Netlify.');
+  if (!auth) return fail(503, 'Lösenordet är inte inställt än. Lägg till FLYGGE_LOGIN (minst 10 tecken) i Netlify.');
   const { password } = await req.json().catch(() => ({}));
   if (typeof password !== 'string' || password.length > 200 || !same(await hash(password, auth.salt), auth.hash)) {
     await tries.setJSON(key, { ...n, count: n.count + 1 });
